@@ -93,6 +93,10 @@ Direction, for the review to confirm or reject: `content_binding` version 2 MAY 
 
 The v0.7 group-caps entry proposed that an `enum` bound SHOULD declare what it gates (`gates`: reads, or named action types), so that a Gatekeeper applies it to every tool of that kind without a per-tool declaration, and a missing declaration cannot leave it unenforced. v0.8 promoted the rest of that entry and not this: nothing has built it. The direction stands as written; declaring `gates` is a profile version change.
 
+### A switch set to "none" refused at the Authority Server by its field name — target: v0.9
+
+Suveren's Authority Server refuses a ticket for an action type whose enum switch the mandate sets to its most restrictive value, and finds the switch by the field name prefix `<actionType>_`. This deviates from Bounds Schema rule 3 until `gates` exists.
+
 ### Execution outcome reporting — undated
 
 v0.8 fixed the rule that matters (*Execution Context Schema*, rule 6: consumption counts tickets, never outcomes). What remains is whether and how a Gatekeeper reports an outcome — succeeded, failed, unknown — to the Authority Server, display-only, so that an owner looking at a ticket list sees which actions ran. The report is unsigned by construction (the Gatekeeper is reporting on itself) and MUST NOT feed enforcement; the open design questions are its shape and whether a failed execution's ticket should be marked in a public projection.
@@ -124,6 +128,10 @@ The decision window and an execution deadline for a committed proposal are undef
 ### Refusals still without a code — target: v0.9
 
 Mandate request: `mandate_id`/`issued_at`/`issuer` present; an owner DID other than the authenticated one; invalid `subjects`; an `intent_disclosure_hash` mismatch; `review_above_cap` without caps or approvers; an absent or non-positive TTL. Ticket request: both `proposalId` and `idempotencyKey`. Proposal submission: a revoked or expired mandate, an unknown `mandateId`, an invalid `actionType`, a value over a bound. Each needs one code in the stage lists.
+
+### Who may act under a mandate — target: v0.9
+
+A request for a ticket or a proposal under a mandate MUST come from the Mandate Owner's authenticated context; an Authority Server MUST refuse one from any other member of the group. Other members of the group MAY approve a proposal under the mandate; they never act under it. Example: Ben's AI asks for a ticket under Anna's mandate. The Authority Server refuses it, even though Ben is an approver in Anna's team.
 
 ### An audience-bound authorization projection — undated
 
