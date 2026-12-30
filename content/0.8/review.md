@@ -95,7 +95,7 @@ The v0.7 group-caps entry proposed that an `enum` bound SHOULD declare what it g
 
 ### A switch set to "none" refused at the Authority Server by its field name — target: v0.9
 
-Suveren's Authority Server refuses a ticket for an action type whose enum switch the mandate sets to its most restrictive value, and finds the switch by the field name prefix `<actionType>_`. This deviates from Bounds Schema rule 3 until `gates` exists.
+An implementation of the Authority Server refuses a ticket for an action type whose enum switch the mandate sets to its most restrictive value, and finds the switch by the field name prefix `<actionType>_`. This deviates from Bounds Schema rule 3 until `gates` exists.
 
 ### Execution outcome reporting — undated
 
