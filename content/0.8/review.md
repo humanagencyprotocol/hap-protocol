@@ -253,6 +253,44 @@ In v0.7 a team could require approval once a daily count was passed; v0.8 makes 
 
 v0.8 forbids a Gatekeeper to refuse on a cumulative bound from its own records. Its records can only under-count, so a refusal on them alone is always consistent with the Authority Server. Direction: allow it (MAY), so a compromised Authority Server is bounded per Gatekeeper rather than not at all.
 
+### A ticket the Gatekeeper abandons, and "agent re-run" in Exactly-once — target: v0.9
+
+*Cumulative Tracking* rule 5 says a retried ticket request "for any reason (lost response, network retry, agent re-run)"
+MUST NOT increment cumulative state for the same logical execution. Two other rules make the "agent re-run" case
+impossible to meet, and the text does not say which rule wins:
+
+- *Pre-flight Ticket Request*: the Gatekeeper generates one `idempotencyKey` **per tool invocation**, and the key MUST NOT
+  be derived from the action's content, because two identical actions are two executions. An agent that calls the tool
+  again is a new invocation, so it gets a new key. The Gatekeeper cannot tell a re-run from a second, intended action.
+- *Execution Context Schema* rule 6: consumption counts tickets, not outcomes. A ticket that was issued keeps its
+  consumption even when nothing ran.
+- *One execution per ticket* rule 2: an action run again after an ambiguous stop goes through "a new request — a new
+  `idempotencyKey` or proposal, a new ticket, new consumption".
+
+So when a Gatekeeper gives up on an issued ticket, one intended action costs two units of a cumulative bound if the agent
+tries again. Example: `email_daily_max: 3`, review mode. The Authority Server issues the ticket (count 1/3); the Gatekeeper
+stops before the send and does not resume (too old, or its copy of the approved content is lost). The agent files a new
+proposal; it is approved and sent (count 2/3). One email went out; two units are gone. The same happens on the
+synchronous path when the last retry of a ticket request loses its response: the Authority Server counted it, the
+Gatekeeper reports "nothing ran", and the agent's new call carries a new key.
+
+This is consistent with rule 6 and with *One execution per ticket*; it contradicts only the words "agent re-run" in rule 5.
+
+Direction, for the review to confirm or reject:
+
+1. Rule 5 says what it can guarantee: a retry **of the same invocation** (the Gatekeeper's own retries, a lost response)
+   MUST NOT count twice. "Agent re-run" is removed from the list; a new invocation by the agent is a new logical
+   execution.
+2. New rule: when a Gatekeeper abandons a ticket it obtained (or may have obtained) without running the action, it MUST
+   tell the agent and the Mandate Owner three facts: nothing ran; a new attempt is a new request (and a new approval on the
+   review path); the abandoned ticket stays counted against the mandate's cumulative bounds for its window.
+3. Not proposed: releasing the abandoned ticket's consumption on the Gatekeeper's word. That is the "budget the Executor
+   controls" rule 6 forbids. An owner-signed release would be a separate direction (cf. *Execution outcome reporting*).
+
+Open: whether a Gatekeeper SHOULD keep the key of an unresolved synchronous request and reuse it when the agent repeats
+the identical call within a short window (it would recover the lost-response case, at the cost of merging two genuinely
+intended identical actions in that window).
+
 ### The public layer — not a protocol item, recorded once
 
 The vocabulary is the specification's. Websites, product copy, and AI-facing context documents follow the specification, not the other way round; v0.8's three new role terms and the retirement of *Local App* reach the public layer by the same sequence: spec first, wire second, copy third.
