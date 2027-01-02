@@ -41,9 +41,10 @@ The source of truth is `../content/<version>/`, where `<version>` is the `versio
 
 ## Deployment
 
-The site is configured for deployment to GitHub Pages at humanagencyprotocol.org
+The site at humanagencyprotocol.org is served by Vercel from the committed `website/dist`; Vercel builds nothing.
 
-GitHub Actions workflow in `.github/workflows/deploy.yml` will automatically deploy on push to main branch.
+- `.github/workflows/build-website.yml` builds the site on a push to `main` that touches the website or `content/`, and commits the result as `build: website artifact from <sha>`. Never commit `website/dist` by hand.
+- That build is staged, not live. It goes live only through `.github/workflows/deploy-website.yml`, a release that a person authorises with a HAP ticket.
 
 ## Design System
 

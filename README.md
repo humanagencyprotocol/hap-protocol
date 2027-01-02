@@ -172,10 +172,11 @@ Compliance note: HAP is enabling infrastructure for regimes that require demonst
 **Protocol (open source):**
 - [**hap-profiles**](https://github.com/humanagencyprotocol/hap-profiles) — authority profiles (JSON, immutable, independently versioned)
 - [**hap-core**](https://www.npmjs.com/package/@humanagencyp/hap-core) — TypeScript library: types, JCS canonicalization, verification, content binding
-- [**suveren-e2e**](https://github.com/suverenai/suveren-e2e) — Suveren's end-to-end and conformance suite against real servers, with the map from MUSTs to the tests that prove them
 
-**Suveren — reference implementation:**
-- [**suveren-gateway**](https://github.com/suverenai/suveren-gateway) — Gatekeeper + Executor, runs locally (open source)
+**Suveren — reference implementation (open source, Apache-2.0):**
+- [**suveren-gateway**](https://github.com/suverenai/suveren-gateway) — Gatekeeper + Executor, runs locally
+- [**suveren-authority-server**](https://github.com/suverenai/suveren-authority-server) — the Authority Server role; a company runs it on its own server
+- [**suveren-e2e**](https://github.com/suverenai/suveren-e2e) — Suveren's end-to-end and conformance suite against real servers, with the map from MUSTs to the tests that prove them (MIT)
 
 ---
 

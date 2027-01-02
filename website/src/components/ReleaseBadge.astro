@@ -123,7 +123,7 @@ const contentHash = normalized
       // back from, then released again. The newest is the promotion that put
       // these bytes live; the rest are named rather than hidden, because
       // approvers can differ between releases.
-      const who = r.identity?.name ? esc(r.identity.name) : 'a decision owner';
+      const who = r.identity?.name ? esc(r.identity.name) : 'the Mandate Owner';
       const via = r.identity ? ` <span class="rp-dim">· verified by ${esc(r.issuer)}</span>` : '';
       return `
         ${r.signatureValid === true
@@ -134,14 +134,14 @@ const contentHash = normalized
             <a href="https://github.com/${esc(REPO)}/commit/${esc(COMMIT)}" target="_blank"
                rel="noopener"><code>${esc(COMMIT).slice(0, 7)}</code></a>
             <button type="button" class="rp-copy" data-copy="${esc(COMMIT)}">copy full sha</button>
-            <span class="rp-dim">the source this page was built from, and what the receipt binds.
-            Paste the full sha into the receipt page to check it yourself.</span></dd>
+            <span class="rp-dim">the source this page was built from, and what the ticket binds.
+            Paste the full sha into the ticket page to check it yourself.</span></dd>
           <dt>Approved by</dt><dd>${who}${via}</dd>
           <dt>Released</dt><dd>${new Date(r.timestamp * 1000).toLocaleString()}</dd>
           <dt>Signature</dt>${r.signatureValid === true
             ? '<dd class="rp-ok">valid</dd>'
             : '<dd class="rp-warn">could not be verified</dd>'}
-          <dt>Receipt</dt><dd><a href="${esc(AS)}/t/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">${esc(r.id).slice(0, 8)}… — full receipt ↗</a></dd>
+          <dt>Ticket</dt><dd><a href="${esc(AS)}/t/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">${esc(r.id).slice(0, 8)}… — full ticket ↗</a></dd>
         </dl>
         <p class="rp-note"><strong>What this does not show.</strong> This page told Suveren which
         build it is. So you are seeing that a human approved releasing <em>that</em> build — not that
@@ -195,11 +195,11 @@ const contentHash = normalized
           show(renderFound(tickets[0]) + extra);
         } else {
           show(`
-            <p class="rp-head rp-warn">No receipt found for this build</p>
+            <p class="rp-head rp-warn">No ticket found for this build</p>
             <p class="rp-note">Looked for an approval of commit
               <a href="https://github.com/${esc(REPO)}/commit/${esc(COMMIT)}" target="_blank"
                  rel="noopener"><code>${esc(COMMIT).slice(0, 7)}</code></a>.</p>
-            <p class="rp-note">${esc(body.note ?? 'No receipt issued there binds this content.')}</p>`);
+            <p class="rp-note">${esc(body.note ?? 'No ticket issued there binds this content.')}</p>`);
         }
         done = true;
       } catch {
@@ -208,7 +208,7 @@ const contentHash = normalized
         // into an accusation.
         show(`
           <p class="rp-head">Could not reach the Authority Server</p>
-          <p class="rp-note">This is not the same as “no receipt”. The check could not run, which
+          <p class="rp-note">This is not the same as “no ticket”. The check could not run, which
           says nothing either way about whether this build was approved.</p>`);
       }
     });
