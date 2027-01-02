@@ -82,7 +82,7 @@ HAP isn't another login, API gateway, agent framework, sandbox, or policy engine
 - **Agent platforms and policy engines** — Run agents and evaluate configured rules per call.
 - **HAP** — Authorizes the consequential execution — against a mandate an identifiable person committed to, before it runs, with a signed ticket.
 
-Every other layer here answers *can this system reach that?* — an access question, and each answers it well. None of them holds a bounded mandate a named human committed to, and none produces an artifact a third party can verify for themselves. HAP adds that layer and replaces none of them: keep your identity provider, your agent platform, your policy engine, your sandbox and secrets manager. Point them at the agent path, and put the mandate above.
+Every other layer here answers *can this system reach that?* — an access question, and each answers it well. None of them holds a bounded mandate an identifiable person committed to, and none produces an artifact a third party can verify for themselves. HAP adds that layer and replaces none of them: keep your identity provider, your agent platform, your policy engine, your sandbox and secrets manager. Point them at the agent path, and put the mandate above.
 
 OAuth grants reachable capability. HAP governs authorized use of that capability.
 Agent platforms decide what an agent may reach. HAP records what a human actually mandated — and proves this act was inside it.
@@ -187,14 +187,14 @@ Source and install instructions: https://github.com/suverenai/suveren-gateway
 
 ## Suveren Authority Server
 
-**Status: live at suveren.ai.**
+**Status: open source (Apache-2.0), github.com/suverenai/suveren-authority-server. A company runs it on its own server. suveren.ai runs one for Suveren's own use and demos only.**
 
-The Authority Server is the authorization backend. It tracks who has authority to authorize what, signs Ed25519 mandates that prove human commitment, and stores every ticket it issues. Use it solo or in teams.
+The Authority Server is the authorization backend. It tracks who has authority to authorize what, signs Ed25519 mandates that prove human commitment, and stores every ticket it issues.
 
 **What it does:**
 
 - **Authorization** — Define what your agents are allowed to do. Set bounds, time limits, and choose automatic or per-action review.
-- **Personal or team** — Create a team, assign roles, require multi-party approval for critical actions.
+- **Teams** — Assign roles, and require approval from several members above a team limit.
 - **Tickets** — Every action obtains a signed ticket before it runs — cryptographic proof of what was authorized, when, and under which mandate.
 - **Public verification** — Third parties holding a ticket (auditors, regulators, insurers) verify its signature against the Authority Server's published key.
 
@@ -216,15 +216,16 @@ Profiles are referenced by ID (e.g., \`charge@0.5\`) and are immutable once publ
 |---------|--------|----------------|
 | \`charge@0.7\` | Charging customers (payments, refunds, subscriptions) | amount_max, amount_daily_max, amount_monthly_max, charge_daily_max |
 | \`purchase@0.8\` | Spending company money (subscriptions, supplies, ads) | spend_max, spend_daily_max, spend_monthly_max |
-| \`email@0.9\` | Sending, drafting, and reading email | recipient_max, send_daily_max, read_max_age_days |
-| \`customers@0.11\` | CRM operations (contacts, deals, tasks) | read_access, export_access, write_daily_max, delete_daily_max |
+| \`email@0.12\` | Sending, drafting, and reading email | recipient_max, send_daily_max, read_max_age_days |
+| \`customers@0.12\` | CRM operations (contacts, deals, tasks) | read_access, export_access, write_daily_max, delete_daily_max |
 | \`master-data@0.1\` | Customer records and the catalogue that quotes and invoices rely on | read_access, customer_create_daily_max, customer_update_daily_max |
 | \`sales@0.4\` | Quote-to-order in an ERP | read_access, value_max, discount_max |
 | \`invoicing@0.1\` | Issuing invoices and credit notes | read_access, invoice_net_max, credit_net_max |
-| \`calendar@0.6\` | Calendar access (read, draft, book) | booking_daily_max, booking_duration_max, lookahead_days_max |
-| \`publish@0.7\` | Public content (social, blog, etc.) | post_daily_max, post_monthly_max |
+| \`calendar@0.7\` | Calendar access (read, draft, book) | booking_daily_max, booking_duration_max, lookahead_days_max |
+| \`publish@0.10\` | Public content (social, blog, etc.) | post_daily_max, post_monthly_max |
 | \`records@0.6\` | Personal structured data (queries, exports) | read_access, write_daily_max, delete_access, archive_access |
-| \`deploy@0.12\` | Making an already-built version live | release_daily_max, rollback_allowed |
+| \`deploy@0.13\` | Making an already-built version live | release_daily_max |
+| \`files@0.1\` | Saving files on the computer and looking them up | read_access, save_daily_max |
 | \`reporting@0.4\` | Reading the evidence a gateway holds to write a report | read_access, read_max_age_days, report_daily_max |
 | \`delegation@0.6\` | An agent proposing changes to its own setup (brief, mandates) | read_access, brief_daily_max, mandate_daily_max |
 
@@ -243,8 +244,8 @@ HAP is not a paper spec. These components are published or running today:
 - **Specification** — v${version}, published in \`content/${version}/\` (open source), with conformance vectors at humanagencyprotocol.org/vectors and a dated provenance record at humanagencyprotocol.org/provenance
 - **Suveren Gateway** — open source, github.com/suverenai/suveren-gateway
 - **Authority Profiles** — open source, versioned independently, at github.com/humanagencyprotocol/hap-profiles
-- **Authority Server** — hosted service at suveren.ai (not open source; runs the signing backend and public verification endpoints). Its implementation report against the specification: github.com/suverenai/suveren-gateway/blob/main/docs/CONFORMANCE.md
-- **MCP integrations** — CRM, records, LinkedIn, Gmail, Mollie reference implementations
+- **Suveren Authority Server** — open source (Apache-2.0), github.com/suverenai/suveren-authority-server. A company runs it itself; suveren.ai runs one for Suveren's own use and demos only. Its implementation report against the specification: github.com/suverenai/suveren-gateway/blob/main/docs/CONFORMANCE.md
+- **Connectors (MCP servers)** — CRM, records, email (Gmail), calendar, ERP, files, LinkedIn, deploy and Mollie reference implementations
 
 Implementations follow the specification on their own schedule: a new protocol version is published before it is implemented. Which version an implementation speaks, and which requirements it meets, is in its implementation report — not in the specification.
 
